@@ -78,6 +78,7 @@ export LG_TV_KEY="$HOME/.ssh/moj_kljuc"
 ```
 * Ako koristite Zsh, declare -gA UREDJAJI=(...) radi u oba shell-a, ali je sigurnije da stoji typeset -gA UREDJAJI=(...) (radi identično i u Bash-u i u Zsh-u).
 
+---
 ### Fotografije: `foto-papiri` zahteva tesseract-ocr
 
 `sudo apt update && sudo apt install tesseract-ocr tesseract-ocr-srp tesseract-ocr-srp-latn`
@@ -126,6 +127,7 @@ Nakon što otvorite novi terminal (ili pokrenete `source ~/.bashrc`), dostupne s
 - itd.
 sada koristi bash -n ili zsh -n (u zavisnosti od aktivnog shell-a) i da se terminal osvežava sa source ~/.bashrc (ili source ~/.zshrc).
 
+---
 ---
 
 ## 🎓 Šta početnici mogu da nauče iz ovog repozitorijuma
