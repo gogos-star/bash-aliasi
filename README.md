@@ -103,7 +103,7 @@ Skripta `~/.bash_tools/scripts/preslovi.py` zahteva `xclip` (za X11) ili `wl-cli
 ```
 ---
 
-### 🌐 KGet integracija u pregledač (`kget-chrome`)
+## 🌐 KGet integracija u pregledač (`kget-chrome`)
 
 Ekstenzija omogućava da se sva preuzimanja iz **Google Chrome, Chromium, Brave, Vivaldi ili Edge** pregledača (ili pojedinačni linkovi preko desnog klika) automatski prosleđuju u **KGet**, uz **ON/OFF** prekidač direktno na ikonici ekstenzije:
 
@@ -115,7 +115,7 @@ Ekstenzija omogućava da se sva preuzimanja iz **Google Chrome, Chromium, Brave,
 kget-chrome TVOJ_ID_EKSTENZIJE
 ```
 ---
-### MPV titlovi (`mpv-subliminal.lua`)
+## MPV titlovi (`mpv-subliminal.lua`)
 
 Zahteva instaliran `subliminal` paket (preporučeno preko `pipx`):
 ```bash
@@ -127,7 +127,7 @@ ln -sf ~/.bash_tools/scripts/mpv-subliminal.lua ~/.config/mpv/scripts/
 
 ---
 
-## 💡 Korišćenje
+### 💡 Korišćenje
 
 Nakon što otvorite novi terminal (ili pokrenete `source ~/.bashrc`), dostupne su sve komande:
 - **`pomoc`** — Prikazuje interaktivni pregled svih dostupnih alata i njihov opis.
@@ -139,7 +139,7 @@ sada koristi bash -n ili zsh -n (u zavisnosti od aktivnog shell-a) i da se termi
 
 ---
 
-## 🎓 Šta početnici mogu da nauče iz ovog repozitorijuma
+### 🎓 Šta početnici mogu da nauče iz ovog repozitorijuma
 
 Ovaj projekat je zamišljen i kao praktičan vodič za sve koji tek ulaze u svet **Debian / Linux** terminala i žele da vide kako se od običnih komandi gradi uredno, bezbedno i automatizovano radno okruženje:
 
