@@ -62,20 +62,17 @@ bash <(curl -fsSL https://githubusercontent.com)
 
 ---
 
-1. Kloniranje repozitorijuma
-Klonirajte ovaj repozitorijum direktno u vaš korisnički folder kao `~/.bash_tools`:
+1. Kloniranje repozitorijuma > Klonirajte ovaj repozitorijum direktno u vaš korisnički folder kao `~/.bash_tools`:
 ```bash
 git clone https://github.com/gogos-star/bash-aliasi.git ~/.bash_tools
 ```
-2. Povezivanje sa `~/.bashrc` i `~/.zshrc`
-Dodajte sledeće u vaš `~/.bashrc` ili u ~/.zshrc:
+2. Povezivanje sa `~/.bashrc` i `~/.zshrc` > Dodajte sledeće u vaš `~/.bashrc` ili u ~/.zshrc:
 ```bash
 for modul in ~/.bash_tools/*.sh; do
     [ -r "$modul" ] && source "$modul"
 done
 ```
-3. Privatna lokalna podešavanja (`local.env`)
-Kako privatne IP i MAC adrese vaših kućnih uređaja ne bi dospele na javni Git, možete kreirati fajl `~/.bash_tools/local.env` (koji je automatski u `.gitignore`):
+3. Privatna lokalna podešavanja (`local.env`) > Kako privatne IP i MAC adrese vaših kućnih uređaja ne bi dospele na javni Git, možete kreirati fajl `~/.bash_tools/local.env` (koji je automatski u `.gitignore`):
 ```bash
 # ~/.bash_tools/local.env
 declare -gA UREDJAJI=(
