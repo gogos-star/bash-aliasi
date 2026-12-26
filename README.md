@@ -96,7 +96,10 @@ export LG_TV_KEY="$HOME/.ssh/moj_kljuc"
 
 ### Skripta `~/.bash_tools/scripts/preslovi.py`
 
-zahteva `xclip` (za X11) ili `wl-clipboard` (za Wayland) ili instalirajte ```bash `sudo apt install xclip wl-clipboard nmap` ```
+zahteva `xclip` (za X11) ili `wl-clipboard` (za Wayland) ili instalirajte 
+```bash
+`sudo apt install xclip wl-clipboard nmap`
+```
 
 ---
 ### 🌐 KGet integracija u pregledač (`kget-chrome`)
