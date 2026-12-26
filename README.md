@@ -1,12 +1,12 @@
 # 🧰 Bash Aliasi i Sistemski Alati (Debian / Linux) - DOS
 
-Ovaj projekat predstavlja modularnu kolekciju Bash i Zsh aliasa i sistemskih alata za **Debian 13 (Trixie)** i KDE Plasma okruženja, ali primenljivih na većini savremenih Linux distribucija.
+Ovaj projekat predstavlja modularnu kolekciju Bash i Zsh skripti i sistemskih alata za **Debian 13 (Trixie)** i KDE Plasma okruženja, ali primenljivih na većini savremenih Linux distribucija.
 
 Ključni moduli (~/.bash_tools/)
 * 01-sistem.sh: Dijagnostika hardvera, senzori, TLP, restart KDE/SDDM-a i bekap.
 * 02-paketi.sh: Ažuriranje sistema, čišćenje i S.M.A.R.T. dijagnostika.
 * 03-mreza-tv.sh: Skeniranje mreže, torenti, SSH i kontrola LG webOS TV-a.
-* 04-build.sh do 06-media-foto.sh: Pomoćni meni, obrada fotografija, automatsko titlovanje za MPV na SR/HR.
+* 04-build.sh do 06-media-foto.sh: Automatsko kompajliranjepaketa, pomoćni meni, obrada fotografija, automatsko titlovanje za MPV na SR/HR.
 * skripte (preslovi.py, KGet Manifest V3).
 
 ---
