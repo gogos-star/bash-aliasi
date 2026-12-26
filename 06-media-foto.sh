@@ -1,6 +1,14 @@
 #!/usr/bin/env bash
 #[6. FOTOGRAFIJE I MULTIMEDIJA]
 
+# Povezuje MPV Lua skriptu za automatsko skidanje SR/HR titlova (tasteri b, B, v)
+mpv-titlovi() {
+    mkdir -p ~/.config/mpv/scripts
+    ln -sf ~/.bash_tools/scripts/mpv-subliminal.lua ~/.config/mpv/scripts/mpv-subliminal.lua
+    echo "✅ MPV skripta za titlove je povezana! U plejeru koristi: [b] auto pretraga, [Shift+B] ručni unos, [v] prikaži/sakrij."
+}
+
+
 # [takeout] - Vraća originalni datum i GPS iz Google Takeout .json fajlova u slike/videe i briše iskorišćene JSON-e
 foto-json() {
     command -v exiftool >/dev/null 2>&1 || { echo "❌  Greška: Instaliraj paket 'libimage-exiftool-perl'"; return 1; }

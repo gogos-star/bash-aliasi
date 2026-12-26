@@ -30,8 +30,14 @@ git-izmeni() {
         return 1
     fi
 
+    # Provera da li uopšte postoje izmene pre pravljenja commita
+    if [ -z "$(git status --porcelain)" ]; then
+        _warn "⚠️ Nema novih izmena za slanje na GitHub."
+        return 0
+    fi
+
     _info "📦 Dodajem izmene i pravim commit..."
-    git add . && git commit -m "$*" && \
+    git add -A && git commit -m "$*" && \
     _info "🚀 Šaljem na GitHub..." && \
     git push
 }
