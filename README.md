@@ -103,7 +103,7 @@ Skripta `~/.bash_tools/scripts/preslovi.py` zahteva `xclip` (za X11) ili `wl-cli
 ```bash
 `sudo apt install xclip wl-clipboard nmap`
 ```
-* Prečica radi jednim klikom (npr CTRL-P ili koju dodelite) iz cir/lat i obrnuto.
+* Selektovan tekst menjate klikom na (npr CTRL-P ili koju dodelite) iz cir/lat i obrnuto.
 ---
 ### 🌐 KGet integracija u pregledač (`kget-chrome`)
 
@@ -147,7 +147,7 @@ Ovaj projekat je zamišljen i kao praktičan vodič za sve koji tek ulaze u svet
 * **Praktična upotreba Linux alata:** Kroz stvarne primere možeš videti kako rade i kako se kombinuju `awk`, `sed`, `grep`, `systemd`, `ip`, `ss` i `nmap`.
 * **Bezbedno čuvanje osetljivih podataka:** Odvajanje privatnih IP/MAC adresa i putanja do SSH ključeva u `local.env` (uz `.gitignore`) sprečava slučajno objavljivanje lokalnih podataka na GitHub.
 * **Provera sintakse pre učitavanja:** Funkcija `osvezi` pokazuje kako se skripte prvo testiraju (`bash -n` ili `zsh -n`) pre nego što se primene u aktivnoj sesiji, čime se izbegavaju greške pri pokretanju terminala.
-* **Dvosmerno preslovljavanje:** Funkcija `preslovi` putem clipboard-a pretvara ćirilicu u latinicu i obrnuto  preko skripte scripts/preslovi.py (uz podršku za X11 `xclip` i Wayland `wl-clipboard`).
+* **Dvosmerno preslovljavanje:** Funkcija `preslovi` putem clipboard-a pretvara ćirilicu u latinicu i obrnuto  preko skripte scripts/preslovi.py (uz podršku za X11 `xclip` i Wayland `wl-clipboard`). Selektovan tekst menjate klikom na (npr CTRL-P ili koju dodelite) iz cir/lat i obrnuto
 * **Kontrola eksternih uređaja (IoT / TV):** Kroz modul za LG webOS prikazano je kako se preko SSH-a i JSON poruka (`luna-send`) upravlja pametnim uređajima na lokalnoj mreži direktno iz komandne linije.
 * **Chrome Native Messaging (Browser -> Linux):** Kroz `scripts/kget-mv3` i funkciju `kget-chrome` prikazano je kako Manifest V3 ekstenzija bezbedno komunicira sa lokalnom Python skriptom putem `stdin`/`stdout` JSON poruka i pokreće sistemski program (`kget`).
 
