@@ -178,45 +178,69 @@ gps() {
     _srv_stat "GPS Servis" "gpsd.service"
 }
 
-osvezi_sistem() {
-    local GRESKA=0
-    local fajlovi=()
+# Proverava sintaksu svih skripti (Bash/Zsh, Python) i bezbedno osvežava terminal
+osvezi() {
+    local alati_dir="$HOME/.bash_tools"
+    local greske=0
+    local aktivni_shell
+    local fajl
 
-    if [ -n "$ZSH_VERSION" ]; then
-        setopt local_options null_glob
-        fajlovi=(~/.zshrc ~/.bash_tools/*.sh)
+    if [ -n "${ZSH_VERSION:-}" ]; then
+        aktivni_shell="zsh"
     else
-        fajlovi=(~/.bashrc ~/.bash_aliases ~/.bash_tools/*.sh)
+        aktivni_shell="bash"
     fi
 
-    for f in "${fajlovi[@]}"; do
-        [ -f "$f" ] || continue
-        if [ -n "$ZSH_VERSION" ]; then
-            if ! zsh -n "$f"; then
-                _err "⚠️ Zsh problem u fajlu: $f"
-                GRESKA=1
-            fi
-        else
-            if ! bash -n "$f"; then
-                _err "⚠️ Bash problem u fajlu: $f"
-                GRESKA=1
-            fi
+    echo -e "\033[0;34m[PROVERA]\033[0m Testiram sintaksu ($aktivni_shell + python)..."
+
+    # 1. Provera local.env
+    if [ -f "$alati_dir/local.env" ]; then
+        if ! "$aktivni_shell" -n "$alati_dir/local.env" 2>/dev/null; then
+            echo -e "\033[0;31m[GREŠKA]\033[0m Sintaksna greška u: local.env"
+            "$aktivni_shell" -n "$alati_dir/local.env"
+            greske=$((greske + 1))
+        fi
+    fi
+
+    # 2. Provera svih .sh modula
+    for fajl in "$alati_dir"/*.sh; do
+        [ -e "$fajl" ] || continue
+        if ! "$aktivni_shell" -n "$fajl" 2>/dev/null; then
+            echo -e "\033[0;31m[GREŠKA]\033[0m Sintaksna greška u: $(basename "$fajl")"
+            "$aktivni_shell" -n "$fajl"
+            greske=$((greske + 1))
         fi
     done
 
-    if [ $GRESKA -eq 0 ]; then
-        if [ -n "$ZSH_VERSION" ]; then
-            source ~/.zshrc
-        else
-            source ~/.bashrc
-        fi
-        systemctl --user daemon-reload 2>/dev/null
-        _ok "✅ Svi moduli su provereni i osveženi!"
+    # 3. Provera Python skripti
+    if command -v python3 >/dev/null 2>&1; then
+        while IFS= read -r fajl; do
+            [ -z "$fajl" ] && continue
+            if ! python3 -m py_compile "$fajl" 2>/dev/null; then
+                echo -e "\033[0;31m[GREŠKA]\033[0m Python greška u: ${fajl#$alati_dir/}"
+                python3 -m py_compile "$fajl"
+                greske=$((greske + 1))
+            fi
+        done << EOF
+$(find "$alati_dir" -type f -name "*.py" 2>/dev/null)
+EOF
+    fi
+
+    # 4. Odluka
+    if [ "$greske" -gt 0 ]; then
+        echo -e "\033[0;31m[PREKINUTO]\033[0m Pronađeno grešaka: $greske. Terminal NIJE osvežen."
+        return 1
+    fi
+
+    echo -e "\033[0;32m[OK]\033[0m Sve skripte su čiste. Osvežavam $aktivni_shell okruženje..."
+
+    export DOS_BEZ_UVODA=1
+    if [ "$aktivni_shell" = "zsh" ]; then
+        exec zsh
     else
-        _err "❌ GREŠKA U SINTAKSI: Izmene nisu učitane!"
+        exec bash
     fi
 }
 
-alias osvezi="osvezi_sistem" # Provera sintakse i ponovno učitavanje svih alata
 
 

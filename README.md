@@ -50,6 +50,16 @@ Komanda **`pomoc`** koristi ugrađeni dinamički parser napisan u `awk`-u. Za ra
 
 ## 🛠️ Instalacija
 
+### ⚡ Brza automatska instalacija (preporučeno)
+
+Skripta automatski klonira repozitorijum, kreira `local.env`, povezuje module sa **Bash-om** i **Zsh-om**, nudi instalaciju potrebnih paketa i povezuje MPV skriptu za titlove:
+
+```bash
+bash <(curl -fsSL https://githubusercontent.com)
+```
+
+*(Alternativno, ako si već klonirao repozitorijum u `~/.bash_tools`, samo pokreni `~/.bash_tools/install.sh`.)*
+
 ### 1. Kloniranje repozitorijuma
 Klonirajte ovaj repozitorijum direktno u vaš korisnički folder kao `~/.bash_tools`:
 ```bash
@@ -116,6 +126,12 @@ ln -sf ~/.bash_tools/scripts/mpv-subliminal.lua ~/.config/mpv/scripts/
 
 ```bash
 `sudo apt update && sudo apt install -y libimage-exiftool-perl tesseract-ocr tesseract-ocr-srp tesseract-ocr-srp-latn smartmontools xclip wl-clipboard nmap jq`
+```
+
+### Instaliranje repozitorijuma direktno sa githuba
+
+```bash
+bash <(curl -fsSL https://githubusercontent.com)
 ```
 ---
 

@@ -126,7 +126,7 @@ alias istorija='grep -e "Commandline:" /var/log/apt/history.log' # Pregled istor
 #                 STARTNI STATUS PRI OTVARANJU TERMINALA
 # =================================================================
 
-if [[ $- == *i* ]]; then
+if [[ $- == *i* ]] && [ -z "${DOS_BEZ_UVODA:-}" ]; then
     if [ "$TERM" = "linux" ]; then
         _ok "💻 [Debian Optimization System - DOS v2.1 by gogos --- TTY mode]"
     else
@@ -139,6 +139,7 @@ if [[ $- == *i* ]]; then
     fi
     provera
 fi
+unset DOS_BEZ_UVODA
 
 # =================================================================
 #               PAMETNE TAB DOPUNE (AUTOCOMPLETE)

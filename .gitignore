@@ -1,6 +1,19 @@
+# Lokalna privatna podešavanja (IP, MAC adrese, SSH ključevi)
+local.env
+
+# Python keš fajlovi (nastaju pri py_compile proveri u funkciji osvezi)
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Privremeni i backup fajlovi editora (Kate, Vim, Nano)
 *.kate-swp
 *.swp
+*.swo
 *~
-local.env
-*.env
-*.key
+*.bak
+*.tmp
+
+# Sistemski i arhivski fajlovi
+.DS_Store
+Thumbs.db
