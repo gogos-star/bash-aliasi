@@ -17,19 +17,42 @@ BEZ_BOJE='\033[0m'
 ALATI_DIR="$HOME/.bash_tools"
 REPO_URL="https://github.com"
 
-# Lista preporučenih Debian paketa
+# Lista svih preporučenih Debian paketa za sve module (01 - 06)
 PAKETI=(
+    # Osnovni alati i dijagnostika (01-sistem, 05-pomoc)
+    fastfetch
+    lm-sensors
+    tlp
+    curl
+    git
+    jq
+
+    # Diskovi, arhive i fleške (02-paketi)
+    smartmontools
+    dosfstools
+    p7zip-full
+    unzip
+
+    # Mreža i clipboard (03-mreza-tv, preslovi)
+    nmap
+    xclip
+    wl-clipboard
+
+    # Fotografije i OCR (06-media-foto)
     libimage-exiftool-perl
     tesseract-ocr
     tesseract-ocr-srp
     tesseract-ocr-srp-latn
-    smartmontools
-    xclip
-    wl-clipboard
-    nmap
-    jq
-    curl
-    git
+
+    # Kompajliranje i .deb pakovanje (04-build)
+    build-essential
+    cmake
+    meson
+    ninja-build
+    dpkg-dev
+
+    # MPV titlovi
+    pipx
 )
 
 ispisi_info()   { echo -e "${PLAVA}[INFO]${BEZ_BOJE} $1"; }
@@ -150,11 +173,16 @@ else
     ispisi_upoz "APT nije detektovan — preskačem automatsku instalaciju paketa."
 fi
 
-# 6. Automatsko povezivanje MPV skripte za titlove (ako je MPV instaliran)
+# 6. Automatsko povezivanje MPV skripte i subliminal alata (ako je MPV instaliran)
 if [[ -f "$ALATI_DIR/scripts/mpv-subliminal.lua" ]] && command -v mpv >/dev/null 2>&1; then
     mkdir -p "$HOME/.config/mpv/scripts"
     ln -sf "$ALATI_DIR/scripts/mpv-subliminal.lua" "$HOME/.config/mpv/scripts/mpv-subliminal.lua"
     ispisi_ok "Povezana MPV skripta za titlove (mpv-subliminal.lua)."
+
+    if command -v pipx >/dev/null 2>&1 && ! command -v subliminal >/dev/null 2>&1; then
+        ispisi_info "Instaliram 'subliminal' putem pipx-a za pretragu titlova..."
+        pipx install subliminal >/dev/null 2>&1 && ispisi_ok "Instaliran subliminal." || ispisi_upoz "Nije uspela instalacija subliminal-a."
+    fi
 fi
 
 echo ""

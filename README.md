@@ -58,10 +58,10 @@ Skripta automatski klonira repozitorijum, kreira `local.env`, povezuje module sa
 bash <(curl -fsSL https://githubusercontent.com)
 ```
 
-*(Alternativno, ako si već klonirao repozitorijum u `~/.bash_tools`, samo pokreni `~/.bash_tools/install.sh`.)*
+*(Alternativno, ako je već kloniran repozitorijum u `~/.bash_tools`, samo pokreni `~/.bash_tools/install.sh`.)*
 
 ---
-
+### Alternativna instalacija
 1. Kloniranje repozitorijuma > Klonirajte ovaj repozitorijum direktno u vaš korisnički folder kao `~/.bash_tools`:
 ```bash
 git clone https://github.com/gogos-star/bash-aliasi.git ~/.bash_tools
@@ -125,7 +125,8 @@ ln -sf ~/.bash_tools/scripts/mpv-subliminal.lua ~/.config/mpv/scripts/
 ### Sve potrebne pakete mozete instalirati jednom komandom: 
 
 ```bash
-`sudo apt update && sudo apt install -y libimage-exiftool-perl tesseract-ocr tesseract-ocr-srp tesseract-ocr-srp-latn smartmontools xclip wl-clipboard nmap jq`
+`sudo apt update && sudo apt install -y fastfetch lm-sensors tlp curl git jq smartmontools dosfstools p7zip-full unzip nmap xclip wl-clipboard libimage-exiftool-perl tesseract-ocr tesseract-ocr-srp tesseract-ocr-srp-latn build-essential cmake meson ninja-build dpkg-dev pipx`
+
 ```
 
 ---
