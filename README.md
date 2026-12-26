@@ -94,13 +94,13 @@ export LG_TV_KEY="$HOME/.ssh/moj_kljuc"
 `sudo apt update && sudo apt install tesseract-ocr tesseract-ocr-srp tesseract-ocr-srp-latn`
 ```
 
+---
 ### Skripta `~/.bash_tools/scripts/preslovi.py`
 
 zahteva `xclip` (za X11) ili `wl-clipboard` (za Wayland) ili instalirajte 
 ```bash
 `sudo apt install xclip wl-clipboard nmap`
 ```
-
 ---
 ### 🌐 KGet integracija u pregledač (`kget-chrome`)
 
@@ -131,11 +131,6 @@ ln -sf ~/.bash_tools/scripts/mpv-subliminal.lua ~/.config/mpv/scripts/
 `sudo apt update && sudo apt install -y libimage-exiftool-perl tesseract-ocr tesseract-ocr-srp tesseract-ocr-srp-latn smartmontools xclip wl-clipboard nmap jq`
 ```
 
-### Instaliranje repozitorijuma direktno sa githuba
-
-```bash
-bash <(curl -fsSL https://githubusercontent.com)
-```
 ---
 
 ## 💡 Korišćenje
