@@ -125,6 +125,7 @@ mkdir -p ~/.config/mpv/scripts
 ln -sf ~/.bash_tools/scripts/mpv-subliminal.lua ~/.config/mpv/scripts/
 ```
 * **Prečice u MPV plejeru:** `b` (automatska pretraga po nazivu), `Shift+B` (ručni unos naziva), `v` (prikaži/sakrij titl).
+
 ---
 
 ## 💡 Korišćenje
