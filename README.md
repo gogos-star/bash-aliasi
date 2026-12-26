@@ -62,7 +62,7 @@ bash <(curl -fsSL https://githubusercontent.com)
 ---
 
 ### Alternativna instalacija
-#### 1. Kloniranje repozitorijuma > Klonirajte ovaj repozitorijum direktno u vaš korisnički folder kao `~/.bash_tools`:
+1. Kloniranje repozitorijuma > Klonirajte ovaj repozitorijum direktno u vaš korisnički folder kao `~/.bash_tools`:
 ```bash
 git clone https://github.com/gogos-star/bash-aliasi.git ~/.bash_tools
 ```
@@ -102,7 +102,6 @@ Skripta `~/.bash_tools/scripts/preslovi.py` zahteva `xclip` (za X11) ili `wl-cli
 `sudo apt install xclip wl-clipboard nmap`
 ```
 ---
-
 ### 🌐 KGet integracija u pregledač (`kget-chrome`)
 
 Ekstenzija omogućava da se sva preuzimanja iz **Google Chrome, Chromium, Brave, Vivaldi ili Edge** pregledača (ili pojedinačni linkovi preko desnog klika) automatski prosleđuju u **KGet**, uz **ON/OFF** prekidač direktno na ikonici ekstenzije:
@@ -126,7 +125,6 @@ ln -sf ~/.bash_tools/scripts/mpv-subliminal.lua ~/.config/mpv/scripts/
 * **Prečice u MPV plejeru:** `b` (automatska pretraga po nazivu), `Shift+B` (ručni unos naziva), `v` (prikaži/sakrij titl).
 
 ---
-
 ## 💡 Korišćenje
 
 Nakon što otvorite novi terminal (ili pokrenete `source ~/.bashrc`), dostupne su sve komande:
@@ -138,7 +136,6 @@ Nakon što otvorite novi terminal (ili pokrenete `source ~/.bashrc`), dostupne s
 sada koristi bash -n ili zsh -n (u zavisnosti od aktivnog shell-a) i da se terminal osvežava sa source ~/.bashrc (ili source ~/.zshrc).
 
 ---
-
 ## 🎓 Šta početnici mogu da nauče iz ovog repozitorijuma
 
 Ovaj projekat je zamišljen i kao praktičan vodič za sve koji tek ulaze u svet **Debian / Linux** terminala i žele da vide kako se od običnih komandi gradi uredno, bezbedno i automatizovano radno okruženje:
@@ -152,6 +149,5 @@ Ovaj projekat je zamišljen i kao praktičan vodič za sve koji tek ulaze u svet
 * **Chrome Native Messaging (Browser -> Linux):** Kroz `scripts/kget-mv3` i funkciju `kget-chrome` prikazano je kako Manifest V3 ekstenzija bezbedno komunicira sa lokalnom Python skriptom putem `stdin`/`stdout` JSON poruka i pokreće sistemski program (`kget`).
 
 ---
-
 ## 📄 Licenca
 Ovaj projekat je otvorenog koda pod [MIT licencom](LICENSE).
