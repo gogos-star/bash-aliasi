@@ -191,6 +191,36 @@ popravi() {
     _ok "✅ Gotovo!"
 }
 
+# [particija] - Popravlja NTFS dirty bit (npr. a3, b1, sda3; podrazumevano a3) i montira disk
+popravi-ntfs() {
+    local part="${1:-a3}"
+
+    # Ako je uneto skraćeno (npr. a3 ili b1), dodaje 'sd' ispred
+    if [[ "$part" =~ ^[a-z][0-9]+$ ]]; then
+        part="sd$part"
+    fi
+
+    # Osigurava ispravnu /dev/ putanju
+    part="/dev/${part#/dev/}"
+
+    if [ ! -b "$part" ]; then
+        echo "❌ Greška: Particija $part ne postoji!"
+        lsblk -f
+        return 1
+    fi
+
+    echo "🔧 Odjavljujem $part (ako je montiran)..."
+    sudo umount "$part" 2>/dev/null
+
+    echo "🛠️ Pokrećem ntfsfix na $part..."
+    if sudo ntfsfix -d "$part"; then
+        echo "🔌 Montiram disk u sistem..."
+        udisksctl mount -b "$part" 2>/dev/null || echo "✅ Popravljeno! Možeš otvoriti disk u fajl menadžeru."
+    else
+        echo "❌ Popravka nije uspela. Proveri dmesg ili pokreni chkdsk na Windowsu."
+    fi
+}
+
 # Dijagnostika ACPI putanja i prekida za PCI uređaje
 proveri-acpi() {
     printf "\n=== VEZA IZMEĐU PCI UREĐAJA I ACPI PUTANJA ===\n\n"
