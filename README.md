@@ -6,7 +6,7 @@ Ključni moduli (~/.bash_tools/)
 * 01-sistem.sh: Dijagnostika hardvera, senzori, TLP, restart KDE/SDDM-a i bekap.
 * 02-paketi.sh: Ažuriranje sistema, čišćenje i S.M.A.R.T. dijagnostika.
 * 03-mreza-tv.sh: Skeniranje mreže, torenti, SSH i kontrola LG webOS TV-a.
-* 04-build.sh do 06-media-foto.sh: Automatizacija pakovanja, pomoćni meni, obrada fotografija.
+* 04-build.sh do 06-media-foto.sh: Pomoćni meni, obrada fotografija, automatsko titlovanje za MPV na SR/HR.
 * skripte (preslovi.py, KGet Manifest V3).
 
 ---
@@ -116,7 +116,7 @@ Ekstenzija omogućava da se sva preuzimanja iz **Google Chrome, Chromium, Brave,
 kget-chrome TVOJ_ID_EKSTENZIJE
 ```
 ---
-### 🎬 MPV titlovi (`mpv-subliminal.lua`)
+## 🎬 MPV titlovi (`mpv-subliminal.lua`) za pretragu i preuzimanje SR/HR 
 
 Zahteva instaliran `subliminal` paket (preporučeno preko `pipx`):
 ```bash
