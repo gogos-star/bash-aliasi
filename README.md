@@ -103,7 +103,7 @@ Skripta `~/.bash_tools/scripts/preslovi.py` zahteva `xclip` (za X11) ili `wl-cli
 ```bash
 `sudo apt install xclip wl-clipboard nmap`
 ```
-* **Prečice radi jednim klikom (npr CTRL-P) iz cir/lat i obrnuto.
+* Prečice radi jednim klikom (npr CTRL-P) iz cir/lat i obrnuto.
 ---
 ### 🌐 KGet integracija u pregledač (`kget-chrome`)
 
