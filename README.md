@@ -79,9 +79,11 @@ export LG_TV_KEY="$HOME/.ssh/moj_kljuc"
 * Ako koristite Zsh, declare -gA UREDJAJI=(...) radi u oba shell-a, ali je sigurnije da stoji typeset -gA UREDJAJI=(...) (radi identično i u Bash-u i u Zsh-u).
 
 ### Fotografije: `foto-papiri` zahteva tesseract-ocr
+
 `sudo apt update && sudo apt install tesseract-ocr tesseract-ocr-srp tesseract-ocr-srp-latn`
 
 ### Skripta `~/.bash_tools/scripts/preslovi.py`
+
 zahteva `xclip` (za X11) ili `wl-clipboard` (za Wayland) ili instalirajte `sudo apt install xclip wl-clipboard nmap`
 ---
 ### 🌐 KGet integracija u pregledač (`kget-chrome`)
@@ -95,7 +97,7 @@ Ekstenzija omogućava da se sva preuzimanja iz **Google Chrome, Chromium, Brave,
 ```bash
 kget-chrome TVOJ_ID_EKSTENZIJE
 ```
-
+---
 ### MPV titlovi (`mpv-subliminal.lua`)
 
 Zahteva instaliran `subliminal` paket (preporučeno preko `pipx`):
@@ -106,6 +108,7 @@ ln -sf ~/.bash_tools/scripts/mpv-subliminal.lua ~/.config/mpv/scripts/
 ```
 * **Prečice u MPV plejeru:** `b` (automatska pretraga po nazivu), `Shift+B` (ručni unos naziva), `v` (prikaži/sakrij titl).
 
+---
 ### Sve potrebne pakete mozete instalirati jednom komandom: 
 
 `sudo apt update && sudo apt install -y libimage-exiftool-perl tesseract-ocr tesseract-ocr-srp tesseract-ocr-srp-latn smartmontools xclip wl-clipboard nmap jq`
