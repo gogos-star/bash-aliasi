@@ -1,23 +1,21 @@
 #!/usr/bin/env python3
-import os, re, subprocess
-
-is_wayland = os.environ.get("XDG_SESSION_TYPE") == "wayland" or "WAYLAND_DISPLAY" in os.environ
+import re, subprocess, time
 
 def get_clip():
     try:
-        if is_wayland:
-            return subprocess.check_output(["wl-paste", "--no-newline"]).decode("utf-8")
-        else:
-            return subprocess.check_output(["xclip", "-o", "-selection", "clipboard"]).decode("utf-8")
+        return subprocess.check_output(["wl-paste", "--no-newline"]).decode("utf-8")
     except Exception:
         return ""
 
 def set_clip(text):
-    if is_wayland:
-        subprocess.run(["wl-copy"], input=text.encode("utf-8"))
-    else:
-        p = subprocess.Popen(["xclip", "-i", "-selection", "clipboard"], stdin=subprocess.PIPE, close_fds=True)
-        p.communicate(input=text.encode("utf-8"))
+    subprocess.run(["wl-copy"], input=text.encode("utf-8"))
+
+# Kratka pauza da pustiš Alt+Ctrl prečicu kako se tasteri ne bi pomešali
+time.sleep(0.25)
+
+# Simulacija Ctrl + C (29 = LeftCtrl, 46 = C)
+subprocess.run(["ydotool", "key", "29:1", "46:1", "46:0", "29:0"])
+time.sleep(0.1)
 
 text = get_clip()
 if not text:
@@ -25,7 +23,6 @@ if not text:
 
 cir = "АБВГДЂЕЖЗИЈКЛЉМНЊОПРСТЋУФХЦЧЏШабвгдђежзијклљмнњопрстћуфхцчџш"
 
-# Izuzeci gde se dvoslovi (nj, dž, lj) NE spajaju u jedno ćirilično slovo
 izuzeci = [
     (r'\b(injek\w*)', lambda m: m.group(0).replace('nj', 'нј').replace('Nj', 'Нј').replace('NJ', 'НЈ')),
     (r'\b(konjug\w*)', lambda m: m.group(0).replace('nj', 'нј').replace('Nj', 'Нј').replace('NJ', 'НЈ')),
@@ -56,14 +53,16 @@ lat_to_cir = [
 cir_count = sum(1 for c in text if c in cir)
 
 if cir_count > 0:
-    # Ćirilica u latinicu
     for l, c in lat_to_cir:
         text = text.replace(c, l)
 else:
-    # Latinica u ćirilicu (prvo rešavamo izuzetke)
     for pattern, repl in izuzeci:
         text = re.sub(pattern, repl, text, flags=re.IGNORECASE)
     for l, c in lat_to_cir:
         text = text.replace(l, c)
 
 set_clip(text)
+time.sleep(0.1)
+
+# Simulacija Ctrl + V (29 = LeftCtrl, 47 = V)
+subprocess.run(["ydotool", "key", "29:1", "47:1", "47:0", "29:0"])
