@@ -3,11 +3,11 @@
 Ovaj projekat predstavlja modularnu kolekciju Bash i Zsh skripti i sistemskih alata za **Debian 13 (Trixie)** i KDE Plasma okruženja, ali primenljivih na većini savremenih Linux distribucija.
 
 Ključni moduli (~/.bash_tools/)
-* 01-sistem.sh: Dijagnostika hardvera, senzori, TLP, restart KDE/SDDM-a i bekap.
-* 02-paketi.sh: Ažuriranje sistema, čišćenje i S.M.A.R.T. dijagnostika.
-* 03-mreza-tv.sh: Skeniranje mreže, torenti, SSH i kontrola LG webOS TV-a.
-* 04-build.sh do 06-media-foto.sh: Automatsko kompajliranjepaketa, pomoćni meni, obrada fotografija, automatsko titlovanje za MPV na SR/HR.
-* skripte (preslovi.py, KGet Manifest V3).
+* 01-sistem.sh: Dijagnostika hardvera, senzori, TLP, restart KDE/SDDM-a, bekap...
+* 02-paketi.sh: Ažuriranje sistema, čišćenje i S.M.A.R.T. dijagnostika...
+* 03-mreza-tv.sh: Skeniranje mreže, torenti, SSH i kontrola LG webOS TV-a...
+* 04-build.sh do 06-media-foto.sh: Automatsko kompajliranje paketa, obrada fotografija, automatsko titlovanje za MPV na SR/HR...
+* skripte: automatsko preslovljavanje cir/lat, (KGet Manifest V3)...
 
 ---
 
@@ -103,6 +103,7 @@ Skripta `~/.bash_tools/scripts/preslovi.py` zahteva `xclip` (za X11) ili `wl-cli
 ```bash
 `sudo apt install xclip wl-clipboard nmap`
 ```
+* **Prečice radi jednim klikom (npr CTRL-P) iz cir/lat i obrnuto.
 ---
 ### 🌐 KGet integracija u pregledač (`kget-chrome`)
 
