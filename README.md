@@ -92,12 +92,14 @@ export LG_TV_KEY="$HOME/.ssh/moj_kljuc"
 ```
 
 ---
-📸 Fotografije: `foto-papiri` zahteva tesseract-ocr
+### 📸 Fotografije
+`foto-papiri` zahteva tesseract-ocr
 ```bash
 `sudo apt update && sudo apt install tesseract-ocr tesseract-ocr-srp tesseract-ocr-srp-latn`
 ```
 ---
-🔤 Skripta `~/.bash_tools/scripts/preslovi.py` zahteva `xclip` (za X11) ili `wl-clipboard` (za Wayland) ili instalirajte 
+### 🔤 Preslovljavanje tekstova
+Skripta `~/.bash_tools/scripts/preslovi.py` zahteva `xclip` (za X11) ili `wl-clipboard` (za Wayland) ili instalirajte 
 ```bash
 `sudo apt install xclip wl-clipboard nmap`
 ```
