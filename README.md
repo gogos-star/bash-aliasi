@@ -61,6 +61,7 @@ bash <(curl -fsSL https://githubusercontent.com)
 *(Alternativno, ako je već kloniran repozitorijum u `~/.bash_tools`, samo pokreni `~/.bash_tools/install.sh`.)*
 
 ---
+
 ### Alternativna instalacija
 1. Kloniranje repozitorijuma > Klonirajte ovaj repozitorijum direktno u vaš korisnički folder kao `~/.bash_tools`:
 ```bash
@@ -85,16 +86,19 @@ export LG_TV_KEY="$HOME/.ssh/moj_kljuc"
 ```
 * Ako koristite Zsh, declare -gA UREDJAJI=(...) radi u oba shell-a, ali je sigurnije da stoji typeset -gA UREDJAJI=(...) (radi identično i u Bash-u i u Zsh-u).
 
+4. Sve potrebne pakete mozete instalirati jednom komandom: 
+```bash
+`sudo apt update && sudo apt install -y fastfetch lm-sensors tlp curl git jq smartmontools dosfstools p7zip-full unzip nmap xclip wl-clipboard libimage-exiftool-perl tesseract-ocr tesseract-ocr-srp tesseract-ocr-srp-latn build-essential cmake meson ninja-build dpkg-dev pipx`
+
+```
+
 ---
 ### Fotografije: `foto-papiri` zahteva tesseract-ocr
 ```bash
 `sudo apt update && sudo apt install tesseract-ocr tesseract-ocr-srp tesseract-ocr-srp-latn`
 ```
-
 ---
-### Skripta `~/.bash_tools/scripts/preslovi.py`
-
-zahteva `xclip` (za X11) ili `wl-clipboard` (za Wayland) ili instalirajte 
+### Skripta `~/.bash_tools/scripts/preslovi.py` zahteva `xclip` (za X11) ili `wl-clipboard` (za Wayland) ili instalirajte 
 ```bash
 `sudo apt install xclip wl-clipboard nmap`
 ```
@@ -120,15 +124,6 @@ mkdir -p ~/.config/mpv/scripts
 ln -sf ~/.bash_tools/scripts/mpv-subliminal.lua ~/.config/mpv/scripts/
 ```
 * **Prečice u MPV plejeru:** `b` (automatska pretraga po nazivu), `Shift+B` (ručni unos naziva), `v` (prikaži/sakrij titl).
-
----
-### Sve potrebne pakete mozete instalirati jednom komandom: 
-
-```bash
-`sudo apt update && sudo apt install -y fastfetch lm-sensors tlp curl git jq smartmontools dosfstools p7zip-full unzip nmap xclip wl-clipboard libimage-exiftool-perl tesseract-ocr tesseract-ocr-srp tesseract-ocr-srp-latn build-essential cmake meson ninja-build dpkg-dev pipx`
-
-```
-
 ---
 
 ## 💡 Korišćenje
