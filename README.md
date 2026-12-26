@@ -93,16 +93,17 @@ export LG_TV_KEY="$HOME/.ssh/moj_kljuc"
 ```
 
 ---
-### Fotografije: `foto-papiri` zahteva tesseract-ocr
+Fotografije: `foto-papiri` zahteva tesseract-ocr
 ```bash
 `sudo apt update && sudo apt install tesseract-ocr tesseract-ocr-srp tesseract-ocr-srp-latn`
 ```
 ---
-### Skripta `~/.bash_tools/scripts/preslovi.py` zahteva `xclip` (za X11) ili `wl-clipboard` (za Wayland) ili instalirajte 
+Skripta `~/.bash_tools/scripts/preslovi.py` zahteva `xclip` (za X11) ili `wl-clipboard` (za Wayland) ili instalirajte 
 ```bash
 `sudo apt install xclip wl-clipboard nmap`
 ```
 ---
+
 ### 🌐 KGet integracija u pregledač (`kget-chrome`)
 
 Ekstenzija omogućava da se sva preuzimanja iz **Google Chrome, Chromium, Brave, Vivaldi ili Edge** pregledača (ili pojedinačni linkovi preko desnog klika) automatski prosleđuju u **KGet**, uz **ON/OFF** prekidač direktno na ikonici ekstenzije:
