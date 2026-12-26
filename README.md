@@ -25,7 +25,6 @@ Svi alati su tematski podeljeni u zasebne module unutar foldera `~/.bash_tools/`
 | **`06-media-foto.sh`** | **Fotografije i Multimedija** | Vraćanje Google Takeout metapodataka (`foto-json`), hronološko preimenovanje i razvrstavanje po godinama/mesecima (`foto-sredi`), paralelno izdvajanje računa i skrinšotova pomoću OCR-a (`foto-papiri`), čitanje GPS lokacije i mapa (`foto-lokacija`), bekap fotografija (`foto-bekap`). |
 | **`~/.bash_tools/scripts/`** | **Pomoćne skripte i ekstenzije** | `preslovi.py` za dvosmerno preslovljavanje ćirilice i latinice (`preslovi`), `kget-mv3/` Chrome/Chromium Manifest V3 ekstenzija za KGet, `mpv-subliminal.lua` MPV skripta za pretragu i preuzimanje SR/HR titlova sa OpenSubtitles i Podnapisi (`mpv-titlovi`). |
 
-
 ---
 
 ## 🚀 Kako funkcioniše komanda `pomoc`
