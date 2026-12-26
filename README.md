@@ -80,8 +80,9 @@ export LG_TV_KEY="$HOME/.ssh/moj_kljuc"
 
 ---
 ### Fotografije: `foto-papiri` zahteva tesseract-ocr
-
+```bash
 `sudo apt update && sudo apt install tesseract-ocr tesseract-ocr-srp tesseract-ocr-srp-latn`
+```
 
 ### Skripta `~/.bash_tools/scripts/preslovi.py`
 
@@ -113,8 +114,9 @@ ln -sf ~/.bash_tools/scripts/mpv-subliminal.lua ~/.config/mpv/scripts/
 ---
 ### Sve potrebne pakete mozete instalirati jednom komandom: 
 
+```bash
 `sudo apt update && sudo apt install -y libimage-exiftool-perl tesseract-ocr tesseract-ocr-srp tesseract-ocr-srp-latn smartmontools xclip wl-clipboard nmap jq`
-
+```
 ---
 
 ## 💡 Korišćenje
