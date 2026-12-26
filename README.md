@@ -138,7 +138,6 @@ Nakon što otvorite novi terminal (ili pokrenete `source ~/.bashrc`), dostupne s
 sada koristi bash -n ili zsh -n (u zavisnosti od aktivnog shell-a) i da se terminal osvežava sa source ~/.bashrc (ili source ~/.zshrc).
 
 ---
----
 
 ## 🎓 Šta početnici mogu da nauče iz ovog repozitorijuma
 
